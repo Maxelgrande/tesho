@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>Contador</title>
+		<style>
+			body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f6f7fb}
+			.card{background:white;padding:24px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,.08);text-align:center;width:300px}
+			.value{font-size:48px;margin:12px 0;font-weight:700}
+			.controls{display:flex;gap:8px;justify-content:center}
+			button{padding:10px 14px;border-radius:8px;border:1px solid #e6e9ef;background:#f8fafc;cursor:pointer}
+			button.primary{background:#2563eb;color:white;border:none}
+		</style>
+	</head>
+	<body>
+		<div class="card">
+			<h1>Contador</h1>
+			<div id="value" class="value">0</div>
+			<div class="controls">
+				<button id="decr">-</button>
+				<button id="incr" class="primary">+</button>
+				<button id="reset">Reset</button>
+			</div>
+			<div style="margin-top:12px;font-size:14px;color:#555">
+				Paso: <input id="step" type="number" value="1" style="width:60px;padding:6px;border-radius:6px;border:1px solid #e6e9ef"> 
+			</div>
+		</div>
+
+		<script>
+			const valueEl = document.getElementById('value');
+			const incr = document.getElementById('incr');
+			const decr = document.getElementById('decr');
+			const reset = document.getElementById('reset');
+			const stepInput = document.getElementById('step');
+
+			let value = 0;
+
+			function render(){ valueEl.textContent = value }
+
+			incr.addEventListener('click', ()=>{
+				const step = Number(stepInput.value) || 1;
+				value += step;
+				render();
+			});
+
+			decr.addEventListener('click', ()=>{
+				const step = Number(stepInput.value) || 1;
+				value -= step;
+				render();
+			});
+
+			reset.addEventListener('click', ()=>{
+				value = 0; render();
+			});
+
+			// Allow keyboard +/-
+			window.addEventListener('keydown', (e)=>{
+				if(e.key === '+') incr.click();
+				if(e.key === '-') decr.click();
+				if(e.key === '0' && (e.ctrlKey||e.metaKey)) reset.click();
+			});
+		</script>
+	</body>
+</html>
+
